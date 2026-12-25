@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>USDT Payment Portal</title>
+<style>
+body {
+  margin:0;
+  background:#080d18;
+  color:white;
+  font-family:Arial,sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:100vh;
+}
+.card {
+  background:#151e2d;
+  padding:28px;
+  border-radius:18px;
+  width:85%;
+  max-width:400px;
+  text-align:center;
+}
+h1 {color:#26c98a}
+.amount {
+  font-size:38px;
+  font-weight:bold;
+  margin:25px 0;
+}
+.address {
+  overflow-wrap:anywhere;
+  background:#080d18;
+  padding:14px;
+  border-radius:9px;
+  font-size:13px;
+}
+button {
+  background:#26c98a;
+  color:#07130e;
+  border:0;
+  padding:14px;
+  border-radius:9px;
+  width:100%;
+  font-weight:bold;
+  margin-top:12px;
+  font-size:15px;
+}
+.note {color:#aab6c8;font-size:13px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>USDT Payment</h1>
+<p>Secure BEP20 Payment Portal</p>
+<div class="amount">1,000 USDT</div>
+<p>Network: BNB Smart Chain (BEP20)</p>
+<p>Receiving Wallet</p>
+<div class="address" id="wallet">
+0xB4C6768Eb94a30c226c94BFaEcEAE6829D7e4820
+</div>
+<button onclick="copyWallet()">Copy Wallet Address</button>
+<button onclick="copyAmount()">Copy Payment Amount</button>
+<p class="note">
+Send exactly 1,000 USDT using BEP20.
+Verify the recipient address and network
+in your wallet before confirming.
+</p>
+<p id="status" class="note"></p>
+</div>
+<script>
+function copyWallet() {
+  navigator.clipboard.writeText(
+    document.getElementById("wallet").innerText
+  ).then(() => {
+    document.getElementById("status").innerText =
+      "Wallet address copied";
+  });
+}
+function copyAmount() {
+  navigator.clipboard.writeText("1000").then(() => {
+    document.getElementById("status").innerText =
+      "Amount copied";
+  });
+}
+</script>
+</body>
+</html>
